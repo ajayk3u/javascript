@@ -3,16 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>counter</title>
+    <title>Document</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <label id="countlabel"> 0</label>
-    <div id="buttoncon">
-        <button id="dbt" class="buttons">decrease</button>
-        <button id="rbt" class="buttons">reset</button>
-         <button id="ibt" class="buttons">increase</button>
-    </div>
+    <input type="checkbox" id="mycheckbox">
+    <label for="mycheckbox">Subscribe</label><br><br>
+    <input type="radio" id="visabt">
+    <label for="visabt"> Visa</label><br>
+    <input type="radio" id="masterbt">
+    <label for="masterbt">Master card</label><br>
+    <input type="radio" id="paypalbt">
+    <label for="paypalbt">Paypal</label><br><br>
+         <button type="submit" id="mysubmit">Submit</button><br><br>
+         
+    <p id="subres"></p>     
+    <p id="payres"></p>
+
+
     <script src="index.js"></script>
 </body>
 </html>
