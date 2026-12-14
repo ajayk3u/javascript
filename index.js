@@ -1,33 +1,29 @@
-const subscribe=document.getElementById("mycheckbox");
-const subres=document.getElementById("subres");
-const visa=document.getElementById("visabt");
-const mastercard=document.getElementById("masterbt");
-const paypal=document.getElementById("paypalbt");
-const payment=document.getElementById("payres");
-const mysubmit=document.getElementById("mysubmit");
+const textbox = document.getElementById("textbox");
+const tofarren = document.getElementById("cf");
+const tocel = document.getElementById("fc");
+const submitButton = document.getElementById("submit-button");
+const res = document.getElementById("result");
 
-
-
-
-
-mysubmit.onclick=function(){
-  if (subscribe.checked){
-    subres.textContent="you are subscribed";
-  }
-  else{
-    subres.textContent="you are not subscribed";
-  }
-  if(visa.checked){
-    payment.textContent="You are selected Visa";
-  }
-  else if(mastercard.checked){
-    payment.textContent="You are selected Master Card";
-  }
-  else if(paypal.checked){
-    payment.textContent="You are selected Paypal";
-
-  }
-  else{
-    payment.textContent="You Must select a Payment type";
-  }
+function updateSubmitState() {
+    const hasTemperature = textbox.value.trim() !== "" && Number.isFinite(textbox.valueAsNumber);
+    submitButton.disabled = !hasTemperature || (!tofarren.checked && !tocel.checked);
 }
+
+function convert() {
+    const temp = textbox.valueAsNumber;
+
+    if (!Number.isFinite(temp)) {
+        return;
+    }
+
+    if (tofarren.checked) {
+        res.textContent = (((temp * 9) / 5) + 32).toFixed(1) + "℉";
+    } else if (tocel.checked) {
+        res.textContent = (((temp - 32) * 5) / 9).toFixed(1) + "℃";
+    }
+}
+
+textbox.addEventListener("input", updateSubmitState);
+tofarren.addEventListener("change", updateSubmitState);
+tocel.addEventListener("change", updateSubmitState);
+updateSubmitState();

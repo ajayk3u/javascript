@@ -7,20 +7,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <input type="checkbox" id="mycheckbox">
-    <label for="mycheckbox">Subscribe</label><br><br>
-    <input type="radio" id="visabt">
-    <label for="visabt"> Visa</label><br>
-    <input type="radio" id="masterbt">
-    <label for="masterbt">Master card</label><br>
-    <input type="radio" id="paypalbt">
-    <label for="paypalbt">Paypal</label><br><br>
-         <button type="submit" id="mysubmit">Submit</button><br><br>
-         
-    <p id="subres"></p>     
-    <p id="payres"></p>
+    <form>
+        <h1>Temperature conversion:</h1>
+        <input type="number" id="textbox" placeholder="Enter temperature"><br>
+        <input type="radio" id="cf" name="conversion">
+        <label for="cf">celsius → fahrenheit</label><br>
+        <input type="radio" id="fc" name="conversion">
+        <label for="fc">fahrenheit → celsius</label><br>
+        <button type="button" id="submit-button" onclick="convert()" disabled>submit</button>
+        <p id="result"> Select a unit</p>
 
-
+    </form>
     <script src="index.js"></script>
+
 </body>
 </html>
